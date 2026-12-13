@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ParkWise - Modern Professional</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#ffb77c",
+                        "surface-container": "#2f3131",
+                        "on-tertiary-fixed": "#001e2e",
+                        "on-primary": "#2f1500",
+                        "on-tertiary-fixed-variant": "#004c6d",
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#1a1c1c",
+                        "on-error": "#690005",
+                        "surface-tint": "#ffb77c",
+                        "tertiary": "#88cefe",
+                        "surface-container-low": "#1a1c1c",
+                        "inverse-primary": "#904d00",
+                        "tertiary-fixed-dim": "#88cefe",
+                        "surface-bright": "#3b3c3c",
+                        "secondary": "#c8c6c6",
+                        "on-primary-fixed": "#2f1500",
+                        "surface-variant": "#534438",
+                        "surface-container-lowest": "#0f172a",
+                        "surface-container-high": "#2f3131",
+                        "inverse-surface": "#f1f1f1",
+                        "outline-variant": "#534438",
+                        "on-background": "#e2e2e2",
+                        "inverse-on-surface": "#1a1c1c",
+                        "outline": "#a08d81",
+                        "secondary-fixed-dim": "#c8c6c6",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-secondary-fixed": "#1c1b1c",
+                        "background": "#0f172a",
+                        "on-secondary": "#303030",
+                        "on-primary-fixed-variant": "#6e3900",
+                        "on-secondary-fixed-variant": "#474647",
+                        "on-tertiary-container": "#b2deff",
+                        "surface-container-highest": "#3b3c3c",
+                        "error-red": "#ffb4ab",
+                        "surface": "#0f172a",
+                        "outline-warm": "#a08d81",
+                        "tertiary-container": "#004c6d",
+                        "primary-container": "#6e3900",
+                        "primary": "#ffb77c",
+                        "on-primary-container": "#ffcfab",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#ffdcc3",
+                        "on-surface": "#e2e2e2",
+                        "secondary-container": "#474647",
+                        "on-secondary-container": "#e2dfdf",
+                        "safety-orange": "#ffb77c",
+                        "success-blue": "#88cefe",
+                        "on-surface-variant": "#d9c2b3",
+                        "tertiary-fixed": "#c7e7ff",
+                        "on-tertiary": "#00344d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "24px",
+                        "xxl": "48px",
+                        "base": "4px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": [
+                            "Inter"
+                        ],
+                        "headline-lg-mobile": [
+                            "Inter"
+                        ],
+                        "label-sm": [
+                            "Inter"
+                        ],
+                        "label-md": [
+                            "Inter"
+                        ],
+                        "display-lg": [
+                            "Inter"
+                        ],
+                        "body-lg": [
+                            "Inter"
+                        ],
+                        "body-md": [
+                            "Inter"
+                        ],
+                        "headline-md": [
+                            "Inter"
+                        ]
+                    },
+                    "fontSize": {
+                        "headline-lg": [
+                            "32px",
+                            {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "headline-lg-mobile": [
+                            "28px",
+                            {
+                                "lineHeight": "36px",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "label-sm": [
+                            "12px",
+                            {
+                                "lineHeight": "16px",
+                                "fontWeight": "500"
+                            }
+                        ],
+                        "label-md": [
+                            "14px",
+                            {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                            }
+                        ],
+                        "display-lg": [
+                            "48px",
+                            {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                            }
+                        ],
+                        "body-lg": [
+                            "18px",
+                            {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "body-md": [
+                            "16px",
+                            {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                            }
+                        ],
+                        "headline-md": [
+                            "24px",
+                            {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                            }
+                        ]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased pb-24 md:pb-0">
+<!-- Top App Bar (Web) -->
+<header class="hidden md:flex items-center justify-between px-margin-desktop w-full z-50 fixed top-0 h-16 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-soft">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 transition-transform duration-200">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">ParkWise</span>
+</div>
+<nav class="flex gap-lg">
+<a class="text-primary font-label-md text-label-md flex flex-col items-center gap-xs" href="#">
+<span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors flex flex-col items-center gap-xs" href="#">
+<span class="material-symbols-outlined">search</span>
+                Search
+            </a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors flex flex-col items-center gap-xs" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+                Bookings
+            </a>
+<a class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors flex flex-col items-center gap-xs" href="#">
+<span class="material-symbols-outlined">person</span>
+                Profile
+            </a>
+</nav>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-surface-variant/20 transition-colors p-sm rounded-full">notifications</span>
+</header>
+<!-- Top App Bar (Mobile) -->
+<header class="md:hidden flex items-center justify-between px-margin-mobile w-full z-50 fixed top-0 h-16 bg-surface/80 backdrop-blur-md shadow-soft">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">ParkWise</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">notifications</span>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 md:pt-24 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto min-h-screen">
+<!-- Hero Section -->
+<section class="mb-xxl relative rounded-xl overflow-hidden shadow-lg h-[400px] flex items-center bg-surface-container">
+<div class="absolute inset-0 bg-cover bg-center w-full h-full opacity-50 mix-blend-overlay" data-alt="A cinematic, low-angle shot of a sleek, modern underground parking facility in a futuristic city at night. Electric blue and emerald green neon lights cast dramatic reflections on polished concrete floors. A high-end electric vehicle is parked, exuding a sense of advanced technology, security, and premium urban living. The atmosphere is professional, sleek, and highly efficient." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGkJDeNSYLtxQfHP0QEMlgrhGEu9A-9ceKEOn6A1yzbrJWoLfx85t7ScqsorONxi7sw3IOLwlQTJBAmpA3zGwOSsELbdad8HkBSTr-q7J7OC2DWLAjQ74wfRCROmIp8aWNEfg8iuwlcT7Q0a77s0CRYgBraJ1n6ZUizZ5CR-gDkWWdkmJYd_GVdQiP8FBIqCE8EcXS_j6NhJk6aIntTuZ9uNMU5tMbjfB3ajfrvkqLtrpt_ncX_WxSMw')"></div>
+<div class="relative z-10 p-lg md:p-xxl max-w-2xl">
+<h1 class="font-display-lg text-display-lg text-on-primary mb-sm leading-tight text-white drop-shadow-md">Find Parking Before You Arrive.</h1>
+<p class="font-body-lg text-body-lg text-on-primary/80 mb-lg text-gray-200">AI-driven availability, seamless reservations.</p>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-3 px-6 rounded-lg shadow-soft hover:bg-primary-container transition-colors flex items-center gap-sm active:scale-95 duration-200">
+<span class="material-symbols-outlined">my_location</span>
+                     Search Near Me
+                 </button>
+</div>
+</section>
+<!-- Quick Filters Bento Grid -->
+<section class="mb-xxl">
+<h2 class="font-headline-md text-headline-md mb-md text-on-surface">Quick Filters</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<div class="bg-surface-container-highest p-md rounded-xl border border-outline-variant/20 hover:border-primary cursor-pointer transition-colors flex flex-col items-center justify-center gap-sm shadow-soft h-32 active:scale-95">
+<span class="material-symbols-outlined text-tertiary" style="font-size: 32px;">directions_car</span>
+<span class="font-label-md text-label-md text-on-surface">Car</span>
+</div>
+<div class="bg-surface-container-highest p-md rounded-xl border border-outline-variant/20 hover:border-primary cursor-pointer transition-colors flex flex-col items-center justify-center gap-sm shadow-soft h-32 active:scale-95">
+<span class="material-symbols-outlined text-primary" style="font-size: 32px;">pedal_bike</span>
+<span class="font-label-md text-label-md text-on-surface">Bike</span>
+</div>
+<div class="bg-surface-container-highest p-md rounded-xl border border-outline-variant/20 hover:border-primary cursor-pointer transition-colors flex flex-col items-center justify-center gap-sm shadow-soft h-32 active:scale-95">
+<span class="material-symbols-outlined text-success-blue" style="font-size: 32px;">ev_station</span>
+<span class="font-label-md text-label-md text-on-surface">EV Charging</span>
+</div>
+<div class="bg-surface-container-highest p-md rounded-xl border border-outline-variant/20 hover:border-primary cursor-pointer transition-colors flex flex-col items-center justify-center gap-sm shadow-soft h-32 active:scale-95">
+<span class="material-symbols-outlined text-safety-orange" style="font-size: 32px;">attach_money</span>
+<span class="font-label-md text-label-md text-on-surface">Price</span>
+</div>
+</div>
+</section>
+<!-- Recommended Parking Cards -->
+<section>
+<div class="flex justify-between items-end mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Recommended Parking</h2>
+<a class="text-primary font-label-sm text-label-sm hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden shadow-soft hover:border-primary transition-colors flex flex-col group cursor-pointer">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A wide angle photograph of a modern, multi-story parking structure named Central Station Garage. The building features brutalist concrete architecture softened by warm, amber lighting highlighting specific parking bays. The sky is dark, emphasizing the structure's illuminated interior. The mood is secure, structured, and urban." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKkyllv27FSsE8sb4GnvBPMaqDGwkW-v-Mgob1IDejuysucDZH38e3RvorxLjSwuoHPEsptzRco12PC-c4qcG7YwAr6I8u0XTFbsqorbo_Lw2q4zpGL6QD29pRnz3MJtLVcKWNJxjvnOWuLmUaojh-QqtKnoYa9soepetmRDquqC9dUhkAcGz8gbgWy_iwCcq6P1fOH0zm5hFXYgnZk27h3aoMtftiKhT-q9fN6oshA18cLN7QFEcpEA"/>
+<div class="absolute top-sm right-sm bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-1 rounded-full flex items-center gap-xs backdrop-blur-sm">
+<span class="material-symbols-outlined" style="font-size: 16px;">local_parking</span>
+                            High Availability
+                        </div>
+</div>
+<div class="p-md flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Central Station Garage</h3>
+<span class="font-headline-md text-headline-md text-primary">$15<span class="font-label-sm text-label-sm text-on-surface-variant">/hr</span></span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary" style="font-size: 16px;">location_on</span>
+                                0.2 mi away
+                            </p>
+</div>
+<div class="flex gap-sm mt-auto">
+<span class="bg-surface-variant text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 14px;">ev_station</span>
+                                EV Available
+                            </span>
+<span class="bg-surface-variant text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 14px;">security</span>
+                                Secured
+                            </span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden shadow-soft hover:border-primary transition-colors flex flex-col group cursor-pointer">
+<div class="h-40 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A street-level perspective of Metropolitan Plaza's VIP parking entrance at twilight. Sleek architectural lines and subtle ground-level LED lighting guide vehicles inside. The area is exceptionally clean and exclusive, showcasing a premium, high-tech urban parking experience in a dark mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWYz2j_Qeu77rSbvqwzNFbU62w3CeYWmwz1swo7p1WrpyDW6bYZ4mnFC9v1Jh2wZLjgZaXwL130Nyalnf3S7hV6a5q7bivhnS1jmk_a8cLUSnXU4WIstboG5WDcO1i7uUn1uvIsBo-WKZWDumy0LPsAOtC6dPZwSge0KJVJtncPxUfb2x3LtvtSXbrg9mNyU5-cCjA74DP7H_kpaCPbKxqJyLmQNhL_vxFHi4gPoVcsuQyjiKOe9W-Cg"/>
+<div class="absolute top-sm right-sm bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-1 rounded-full flex items-center gap-xs backdrop-blur-sm">
+<span class="material-symbols-outlined" style="font-size: 16px;">warning</span>
+                            High Demand
+                        </div>
+</div>
+<div class="p-md flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Metropolitan Plaza</h3>
+<span class="font-headline-md text-headline-md text-primary">$22<span class="font-label-sm text-label-sm text-on-surface-variant">/hr</span></span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary" style="font-size: 16px;">location_on</span>
+                                0.5 mi away
+                            </p>
+</div>
+<div class="flex gap-sm mt-auto">
+<span class="bg-surface-variant text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 14px;">local_car_wash</span>
+                                Wash Service
+                            </span>
+<span class="bg-surface-variant text-on-surface-variant font-label-sm text-label-sm px-2 py-1 rounded flex items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 14px;">accessible_forward</span>
+                                Accessible
+                            </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-surface/90 backdrop-blur-lg shadow-[0_-4px_24px_rgba(0,0,0,0.4)] h-[80px] rounded-t-xl">
+<a class="flex flex-col items-center justify-center gap-xs bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:bg-surface-variant/10 rounded-full active:scale-90 transition-all duration-150 p-2" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:bg-surface-variant/10 rounded-full active:scale-90 transition-all duration-150 p-2" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:bg-surface-variant/10 rounded-full active:scale-90 transition-all duration-150 p-2" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

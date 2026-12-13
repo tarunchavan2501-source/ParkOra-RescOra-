@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/rescora-logo.png" />
+    <link rel="apple-touch-icon" href="/rescora-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>RESCORA — Rapid Roadside Breakdown Assistance & Emergency Highway Dispatch</title>
+    <script>
+      // Clear any stale Service Workers on localhost that intercept scripts
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          for (var r of regs) { r.unregister(); console.log('Unregistered SW:', r); }
+        });
+      }
+      // Error banner
+      window.addEventListener('error', function(e) {
+        var box = document.getElementById('debug-error-box');
+        if (box) {
+          box.style.display = 'block';
+          box.textContent = '❌ SCRIPT ERROR:\n' + (e.error ? (e.error.stack || e.error) : e.message) + '\nAt: ' + e.filename + ':' + e.lineno;
+        }
+      });
+      window.addEventListener('unhandledrejection', function(e) {
+        var box = document.getElementById('debug-error-box');
+        if (box) {
+          box.style.display = 'block';
+          box.textContent = '❌ PROMISE ERROR:\n' + (e.reason ? (e.reason.stack || e.reason) : 'Rejected');
+        }
+      });
+    </script>
+  </head>
+  <body class="bg-[#F8F9FA] dark:bg-[#121212] text-charcoal-900 dark:text-white font-sans antialiased selection:bg-safety selection:text-white min-h-screen">
+    <div id="debug-error-box" style="display:none; position:fixed; top:0; left:0; right:0; z-index:999999; background:#b91c1c; color:#fff; padding:16px; font-family:monospace; font-size:13px; white-space:pre-wrap; border-bottom:3px solid #f87171;"></div>
+    <div id="root">
+      <div style="display:flex; min-height:100vh; align-items:center; justify-content:center; background:#F8F9FA; color:#1e293b; font-family:system-ui, sans-serif;">
+        <div style="text-align:center; padding:24px;">
+          <div style="width:48px; height:48px; border:4px solid #333; border-top-color:#FF8C00; border-radius:50%; animation:spin 1s linear infinite; margin:0 auto 16px;"></div>
+          <h2 style="font-size:20px; font-weight:800; color:#FF8C00; margin-bottom:8px;">RESCORA 24/7</h2>
+          <p style="font-size:13px; color:#888;">Initializing Rapid Roadside Assistance Platform...</p>
+        </div>
+      </div>
+    </div>
+    <style>
+      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+    <script type="module" src="/src/frontend/main.jsx"></script>
+  </body>
+</html>
+

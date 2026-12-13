@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ParkWise - Find Parking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-primary-container": "#623200",
+                        "primary-fixed-dim": "#ffb77d",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#ddc1ae",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#00b5fc",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#00658f",
+                        "on-tertiary-fixed": "#001e2e",
+                        "on-primary-fixed-variant": "#6e3900",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1a1c1c",
+                        "secondary-fixed": "#e5e2e1",
+                        "tertiary-fixed-dim": "#85cfff",
+                        "surface-tint": "#904d00",
+                        "on-background": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "background": "#f9f9f9",
+                        "on-secondary-container": "#636262",
+                        "surface-container-low": "#f3f3f3",
+                        "outline": "#897362",
+                        "secondary": "#5f5e5e",
+                        "inverse-primary": "#ffb77d",
+                        "surface": "#f9f9f9",
+                        "on-secondary-fixed-variant": "#474746",
+                        "inverse-surface": "#2f3131",
+                        "surface-container": "#eeeeee",
+                        "primary-container": "#ff8c00",
+                        "tertiary-fixed": "#c7e7ff",
+                        "surface-dim": "#dadada",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004c6c",
+                        "secondary-container": "#e2dfde",
+                        "primary": "#904d00",
+                        "on-primary-fixed": "#2f1500",
+                        "on-surface-variant": "#564334",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "primary-fixed": "#ffdcc3",
+                        "on-tertiary-container": "#004360"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "xxl": "48px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .shadow-soft {
+            box-shadow: 0 4px 24px rgba(26, 26, 26, 0.08);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased pb-20 md:pb-0 pt-16 font-body-md text-body-md flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline fixed docked full-width top-0 z-50 transition-all flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-7xl mx-auto flat no shadows">
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:opacity-80 p-sm rounded-full md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">ParkWise</h1>
+</div>
+<!-- Navigation Drawer (Desktop) -->
+<nav class="hidden md:flex gap-sm h-full items-center">
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary h-full flex items-center px-md transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors h-full flex items-center px-md" href="#">Search</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors h-full flex items-center px-md" href="#">Bookings</a>
+<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-colors h-full flex items-center px-md" href="#">Profile</a>
+</nav>
+<div class="flex items-center">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-md py-sm rounded-full shadow-soft hover:bg-surface-tint transition-colors cursor-pointer active:opacity-80">Find Parking</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col mx-auto w-full max-w-7xl">
+<!-- Hero Section -->
+<section class="relative w-full h-[530px] md:h-[500px] flex items-end justify-start p-margin-mobile md:p-margin-desktop bg-surface-container-low overflow-hidden rounded-b-xl md:rounded-xl md:mt-md">
+<div class="absolute inset-0 bg-cover bg-center z-0" data-alt="A modern, high-end multi-story parking garage at dusk. The architecture is clean and minimalist with warm, ambient lighting illuminating the parking bays against the cool twilight sky. The image has a subtle, sophisticated tone, avoiding clutter. The color palette emphasizes deep charcoal shadows and warm safety orange accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBYKB9PPq0F-rBe-wt5KEZKlIFImICQIB4RhGHd-C7BaZjVB4x_FSDAlYdqdxQumGtbyWeXNNAEX1JaVJZs0lIitelkJp-eRnrEpYfPcGoKcWQPC5Je9ERf5NMNqhf0ZeQOKnrd6IF66N3KJdzWJx2z5bpMdOK9eyGHIc0noWSIyxraVIJ0AXcVdh8zy8u2VYFM7Fls4KPfv_cKGboSGFL61yd0ZsYDFoxCj2R4iu9vLEjj-SXg1fVKZA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent z-10"></div>
+<div class="relative z-20 w-full md:w-2/3 lg:w-1/2 flex flex-col gap-md">
+<h2 class="font-display-lg text-display-lg text-surface-container-lowest drop-shadow-md">Find Parking Before You Arrive</h2>
+<p class="font-body-lg text-body-lg text-surface-container-highest">AI-powered predictions for stress-free arrival.</p>
+<button class="mt-sm bg-primary text-on-primary h-14 px-xl rounded-lg font-label-md text-label-md flex items-center justify-center gap-sm shadow-soft hover:bg-surface-tint transition-all w-full md:w-auto self-start">
+<span class="material-symbols-outlined">location_on</span>
+                    Search Near Me
+                </button>
+</div>
+</section>
+<div class="p-margin-mobile md:p-margin-desktop flex flex-col gap-xl md:gap-xxl w-full">
+<!-- Quick Filters (Bento Grid) -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<button class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col items-center justify-center gap-sm shadow-soft hover:border-primary transition-colors group">
+<div class="bg-primary-container text-on-primary-container p-sm rounded-full group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Car</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col items-center justify-center gap-sm shadow-soft hover:border-primary transition-colors group">
+<div class="bg-primary-container text-on-primary-container p-sm rounded-full group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">pedal_bike</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Bike</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col items-center justify-center gap-sm shadow-soft hover:border-primary transition-colors group">
+<div class="bg-primary-container text-on-primary-container p-sm rounded-full group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">ev_station</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">EV Charging</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col items-center justify-center gap-sm shadow-soft hover:border-primary transition-colors group">
+<div class="bg-primary-container text-on-primary-container p-sm rounded-full group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Price</span>
+</button>
+</section>
+<!-- Parking List -->
+<section class="flex flex-col gap-md">
+<h3 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-sm">Recommended Parking</h3>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-lg shadow-soft flex flex-col md:flex-row gap-md border border-outline-variant hover:border-primary transition-colors cursor-pointer">
+<div class="flex-grow flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-headline-md md:text-[20px] text-on-surface">Central Station Garage</h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">directions_walk</span> 0.8 mi
+                                    </p>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$6/hr</span>
+</div>
+<div class="flex flex-wrap gap-sm mt-auto pt-sm">
+<span class="bg-error-container text-on-error-container px-sm py-xs rounded-full font-label-sm text-label-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">warning</span> 2 slots left
+                                </span>
+<span class="bg-surface-variant text-on-surface-variant px-sm py-xs rounded-full font-label-sm text-label-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">trending_up</span> High demand shortly
+                                </span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-lg shadow-soft flex flex-col md:flex-row gap-md border border-outline-variant hover:border-primary transition-colors cursor-pointer">
+<div class="flex-grow flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-headline-md md:text-[20px] text-on-surface">Metropolitan Plaza</h4>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">directions_walk</span> 0.4 mi
+                                    </p>
+</div>
+<span class="font-headline-md text-headline-md text-primary">$4.50/hr</span>
+</div>
+<div class="flex flex-wrap gap-sm mt-auto pt-sm">
+<span class="bg-tertiary-container text-on-tertiary-container px-sm py-xs rounded-full font-label-sm text-label-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">check_circle</span> 8 slots left
+                                </span>
+<span class="bg-surface-variant text-on-surface-variant px-sm py-xs rounded-full font-label-sm text-label-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">schedule</span> Low demand at 3 PM
+                                </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="flex flex-col items-center text-center gap-lg bg-surface-container p-lg md:p-xl rounded-xl border border-outline-variant shadow-soft">
+<h3 class="font-headline-md text-headline-md text-on-surface">How It Works</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg w-full">
+<div class="flex flex-col items-center gap-sm">
+<div class="bg-primary-container text-on-primary-container p-md rounded-full shadow-soft mb-sm">
+<span class="material-symbols-outlined text-[32px]">search</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface">Step 1: Search</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Find spots near your destination.</p>
+</div>
+<div class="flex flex-col items-center gap-sm relative">
+<!-- Desktop connecting line -->
+<div class="hidden md:block absolute top-8 left-[-50%] w-full h-[2px] bg-outline-variant z-0"></div>
+<div class="bg-secondary-container text-on-secondary-container p-md rounded-full shadow-soft mb-sm relative z-10">
+<span class="material-symbols-outlined text-[32px]">auto_awesome</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface">Step 2: AI Predicts</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">We forecast availability based on data.</p>
+</div>
+<div class="flex flex-col items-center gap-sm relative">
+<!-- Desktop connecting line -->
+<div class="hidden md:block absolute top-8 left-[-50%] w-full h-[2px] bg-outline-variant z-0"></div>
+<div class="bg-tertiary-container text-on-tertiary-container p-md rounded-full shadow-soft mb-sm relative z-10">
+<span class="material-symbols-outlined text-[32px]">bookmark_added</span>
+</div>
+<h4 class="font-label-md text-label-md text-on-surface">Step 3: Reserve &amp; Navigate</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Secure your spot and drive directly there.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container dark:bg-surface-container-highest shadow-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 md:hidden docked full-width rounded-t-xl pb-safe">
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-5 py-1 active:scale-95 duration-150 group">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-secondary-fixed-dim hover:bg-surface-variant dark:hover:bg-on-surface-variant transition-all active:scale-95 duration-150 px-5 py-1 rounded-full group">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-secondary-fixed-dim hover:bg-surface-variant dark:hover:bg-on-surface-variant transition-all active:scale-95 duration-150 px-5 py-1 rounded-full group">
+<span class="material-symbols-outlined">local_parking</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-secondary-fixed-dim hover:bg-surface-variant dark:hover:bg-on-surface-variant transition-all active:scale-95 duration-150 px-5 py-1 rounded-full group">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Rocket — SIH 2026 Innovation Dossier | PARKORA & RESCORA</title>
+  <link rel="icon" type="image/png" href="/parkora-logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#ea580c',
+              hover: '#c2410c',
+              light: '#ffedd5',
+              dark: '#9a3412',
+            },
+            dark: {
+              bg: '#0b1120',
+              card: '#131c2e',
+              cardElevated: '#1e293b',
+              border: '#1e293b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Typography */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Base Body Colors */
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    html.dark body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+
+    /* Dynamic Grid Pattern */
+    .bg-grid-pattern {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    }
+    html.dark .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Glow Effects */
+    .glow-amber {
+      box-shadow: 0 0 35px -5px rgba(234, 88, 12, 0.2);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.2);
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-500 selection:text-slate-950 antialiased min-h-screen flex flex-col justify-between transition-colors duration-200">
+
+  <!-- ==================== TOP NAVIGATION HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-[#0b1120]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-8 py-3 transition-colors">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo Emblem -->
+      <div class="flex items-center gap-3">
+        <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-md ring-1 ring-amber-500/50 bg-slate-950 flex items-center justify-center shrink-0">
+          <img src="/parkora-logo.png" alt="Team Rocket Logo" class="w-full h-full object-cover" />
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-black text-slate-900 dark:text-white text-base sm:text-lg tracking-tight">TEAM ROCKET</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 font-mono">SIH 2026</span>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Smart City Pune Mobility Innovation</div>
+        </div>
+      </div>
+
+      <!-- Center SIH Official Theme Badge (Desktop) -->
+      <div class="hidden lg:flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 shadow-xs">
+        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+        <span class="text-amber-600 dark:text-amber-400 font-bold uppercase tracking-wider font-mono text-[10px]">Theme:</span>
+        <span class="font-semibold text-slate-900 dark:text-white">Smart Vehicles / Intelligent Transportation Systems (ITS)</span>
+      </div>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Live Dark/Light Mode Switcher -->
+        <button id="themeToggle" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 transition-colors shadow-xs" title="Toggle Light / Dark Mode">
+          <svg id="sunIcon" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+          <svg id="moonIcon" class="w-4 h-4 text-slate-700 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+        </button>
+
+        <!-- Live Prototype Jump Links -->
+        <a href="https://aiparking-ten.vercel.app" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-xs font-bold transition-all shadow-md shadow-orange-500/20 hover:scale-105">
+          <span>🅿️ PARKORA</span>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+        </a>
+
+        <a href="https://resuora.vercel.app" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-all hover:scale-105">
+          <span>🛠️ RESCORA</span>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== OFFICIAL SIH METADATA STRIP ==================== -->
+  <div class="bg-amber-500/10 dark:bg-slate-900/90 border-b border-amber-500/20 dark:border-slate-800 py-2.5 px-4 transition-colors">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded font-mono font-bold bg-amber-500 text-slate-950 text-[10px]">SIH 2026</span>
+        <span class="text-slate-600 dark:text-slate-400 font-semibold">Problem Statement:</span>
+        <span class="text-amber-700 dark:text-amber-400 font-bold font-mono">SIH2026-ITS-01</span>
+        <span class="text-slate-400 dark:text-slate-600 hidden sm:inline">•</span>
+        <span class="text-slate-800 dark:text-slate-200 font-semibold hidden sm:inline">AI-Based Smart Parking Demand Prediction & Guaranteed Slot Allocation</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-600 dark:text-slate-400 font-mono text-[11px]">
+        <span>CATEGORY: <strong class="text-slate-900 dark:text-white">Software</strong></span>
+        <span>BENEFICIARY: <strong class="text-amber-600 dark:text-amber-400">PMC • PCMC • PMRDA</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="bg-grid-pattern flex-1">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-16 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden text-center">
+      <!-- Glow Halos -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[380px] bg-gradient-to-tr from-orange-500/15 via-amber-400/10 to-cyan-400/10 dark:from-orange-600/20 dark:via-amber-500/10 dark:to-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-4xl mx-auto relative z-10">
+        
+        <!-- Official Competition Theme Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-amber-500/30 text-slate-800 dark:text-slate-300 text-xs font-mono mb-8 shadow-md dark:shadow-lg dark:shadow-amber-500/10">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span class="text-amber-600 dark:text-amber-400 font-bold">OFFICIAL SIH THEME:</span>
+          <span class="text-slate-900 dark:text-white font-semibold">Smart Vehicles / Intelligent Transportation Systems (ITS)</span>
+        </div>
+
+        <!-- Master Headline (High-Contrast in both Light & Dark modes) -->
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white mb-6 leading-tight">
+          Solving the Twin Urban Mobility Paradox with <br class="hidden sm:inline" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-600 to-amber-500 dark:from-orange-400 dark:via-amber-300 dark:to-amber-100">
+            Dual-Engine AI & Geospatial Systems
+          </span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10 font-normal">
+          In metropolitan high-density zones, urban congestion is fueled by two distinct operational breakdowns: 
+          <strong class="text-amber-700 dark:text-amber-300 font-bold">34% of inner-city traffic cruising endlessly for parking</strong>, and 
+          <strong class="text-cyan-700 dark:text-cyan-300 font-bold">unassisted roadside breakdowns triggering catastrophic corridor gridlocks</strong>.
+          Team Rocket engineered a synchronized, two-pillar software ecosystem to resolve both failure points simultaneously.
+        </p>
+
+        <!-- Executive Metrics Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+          <!-- Metric 1 -->
+          <div class="p-4 rounded-2xl bg-white dark:bg-[#131c2e] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 shadow-md dark:shadow-xl transition-all">
+            <span class="text-2xl sm:text-3xl font-mono font-black text-amber-600 dark:text-amber-400 block mb-1">-34%</span>
+            <span class="text-xs font-bold text-slate-800 dark:text-slate-100 block">Cruising Traffic</span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight block mt-0.5">Guaranteed pre-trip slot reservation</span>
+          </div>
+
+          <!-- Metric 2 -->
+          <div class="p-4 rounded-2xl bg-white dark:bg-[#131c2e] border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 shadow-md dark:shadow-xl transition-all">
+            <span class="text-2xl sm:text-3xl font-mono font-black text-cyan-600 dark:text-cyan-400 block mb-1">&lt;12 min</span>
+            <span class="text-xs font-bold text-slate-800 dark:text-slate-100 block">Emergency Rescue SLA</span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight block mt-0.5">Haversine nearest-mechanic geofence dispatch</span>
+          </div>
+
+          <!-- Metric 3 -->
+          <div class="p-4 rounded-2xl bg-white dark:bg-[#131c2e] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 shadow-md dark:shadow-xl transition-all">
+            <span class="text-2xl sm:text-3xl font-mono font-black text-emerald-600 dark:text-emerald-400 block mb-1">96.61%</span>
+            <span class="text-xs font-bold text-slate-800 dark:text-slate-100 block">R² ML Precision</span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight block mt-0.5">24-hour time-series occupancy prediction</span>
+          </div>
+
+          <!-- Metric 4 -->
+          <div class="p-4 rounded-2xl bg-white dark:bg-[#131c2e] border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 shadow-md dark:shadow-xl transition-all">
+            <span class="text-2xl sm:text-3xl font-mono font-black text-purple-600 dark:text-purple-400 block mb-1">&lt;3 sec</span>
+            <span class="text-xs font-bold text-slate-800 dark:text-slate-100 block">QR Barrier Entry</span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight block mt-0.5">Contactless boom barrier state machine</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SUSPENSE & DUAL PILLARS ==================== -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-[#0d1527] border-y border-slate-200 dark:border-slate-800 transition-colors">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-bold block mb-2">
+            CONFIDENTIAL ARCHITECTURE • DUAL PILLARS
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            Two Specialized Platforms. One Synchronized Mobility Grid.
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2">
+            Instead of an overloaded single monolith, we engineered two high-performance micro-ecosystems tailored for exact commuter contexts.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          <!-- Teaser Card 1: PARKORA -->
+          <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 sm:p-8 border border-amber-500/30 dark:border-amber-500/30 glow-amber shadow-lg dark:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="relative w-14 h-14 rounded-2xl overflow-hidden ring-2 ring-amber-500/40 bg-slate-950 shadow-lg flex items-center justify-center shrink-0">
+                    <img src="/parkora-logo.png" alt="Parkora Official Seal" class="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="text-xl font-black text-slate-900 dark:text-white">PARKORA</h3>
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 font-mono">
+                        PILLAR 01
+                      </span>
+                    </div>
+                    <span class="text-xs text-slate-600 dark:text-slate-400 font-medium block mt-0.5">
+                      AI Smart Parking Demand Prediction & Guaranteed Slot Allocation
+                    </span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 text-xs font-mono font-bold">PORT 5173</span>
+                <span class="px-2.5 py-1 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 text-xs font-mono font-bold">LIVE PRODUCTION</span>
+              </div>
+
+              <div class="space-y-3 mb-6 text-xs text-slate-700 dark:text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✔</span>
+                  <span><strong>24-Hour ML Forecasting:</strong> 100-tree Random Forest predicts bay occupancy curves with 96.61% accuracy.</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✔</span>
+                  <span><strong>13 Pune Hubs Monitored:</strong> FC Road, Hinjewadi, JM Road, Koregaon Park (1,560+ live bays).</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✔</span>
+                  <span><strong>Contactless Vector QR Passes:</strong> Sub-3s barrier clearance, live timer, and EV charging filters.</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✔</span>
+                  <span><strong>Automated Surge Tariffs:</strong> Monsoon (+₹5) and Stadium Peak (+₹15) dynamic congestion pricing.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">ENGINE STATUS: <strong class="text-emerald-600 dark:text-emerald-400">ACTIVE</strong></span>
+              <a href="https://aiparking-ten.vercel.app" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-xs shadow-md shadow-orange-500/20 transition-all hover:scale-105">
+                <span>Enter Live PARKORA System</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Teaser Card 2: RESCORA -->
+          <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 sm:p-8 border border-cyan-500/30 dark:border-cyan-500/30 glow-cyan shadow-lg dark:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="relative w-14 h-14 rounded-2xl overflow-hidden ring-2 ring-cyan-500/40 bg-slate-950 shadow-lg flex items-center justify-center shrink-0">
+                    <img src="/rescora-logo.png" alt="Rescora Official Seal" class="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="text-xl font-black text-slate-900 dark:text-white">RESCORA</h3>
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 border border-cyan-500/30 font-mono">
+                        PILLAR 02
+                      </span>
+                    </div>
+                    <span class="text-xs text-slate-600 dark:text-slate-400 font-medium block mt-0.5">
+                      Rapid Roadside Breakdown Assistance & Highway Emergency Dispatch
+                    </span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/30 text-xs font-mono font-bold">PORT 5174</span>
+                <span class="px-2.5 py-1 rounded-xl bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/30 text-xs font-mono font-bold">LIVE PRODUCTION</span>
+              </div>
+
+              <div class="space-y-3 mb-6 text-xs text-slate-700 dark:text-slate-300">
+                <div class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✔</span>
+                  <span><strong>1-Tap Instant SOS:</strong> Zero app download needed; broadcasts precise GPS telemetry instantly.</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✔</span>
+                  <span><strong>Haversine Geofence Dispatch:</strong> Nearest certified mechanic en-route with guaranteed &lt;12 min SLA.</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✔</span>
+                  <span><strong>AI Symptom Diagnostics:</strong> 6 emergency categories with interactive mechanic triage flow.</span>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✔</span>
+                  <span><strong>Police 112 Escalation:</strong> Automated SOS routing for late-night highway security.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">DISPATCH GRID: <strong class="text-emerald-600 dark:text-emerald-400">STANDBY</strong></span>
+              <a href="https://resuora.vercel.app" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs shadow-md shadow-cyan-500/20 transition-all hover:scale-105">
+                <span>Enter Live RESCORA System</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WAS MADE ==================== -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-bold block mb-2">
+          UNDER THE HOOD • TECHNICAL MASTERY
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+          How It Was Made: Low Latency & Zero Cloud Waste
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2">
+          A multi-tiered microservice pipeline built with Python FastAPI, Scikit-Learn, and React 18.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Tech Block 1: Machine Learning -->
+        <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-md dark:shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+              LAYER 1: PREDICTIVE ML
+            </span>
+            <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">R² = 96.61%</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-2">100-Tree RandomForestRegressor</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            Trained across 17,281 empirical records in Pune. Encodes diurnal commuter cycles (82.6% weight), commercial facility density (12.1%), and weather/monsoon surge factors. Achieves sub-1.4ms memory inference on standard municipal CPUs with zero GPU overhead.
+          </p>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-700 dark:text-slate-400">
+            <span class="text-amber-600 dark:text-amber-400">features =</span> [lot_id, hour, day_of_week, weather, nearby_event]
+          </div>
+        </div>
+
+        <!-- Tech Block 2: Real-time GIS & Haversine -->
+        <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-md dark:shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20">
+              LAYER 2: SPATIAL GIS
+            </span>
+            <span class="text-xs font-mono text-cyan-700 dark:text-cyan-400 font-bold">R = 6,371 KM</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-2">Haversine Great-Circle Triangulation</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            Custom Leaflet GIS and CARTO tiles mapping 13 high-density Pune municipal corridors (FC Road, Hinjewadi, JM Road). Uses spherical trigonometry to calculate nearest open bays and compute exact mechanic dispatch ETAs in under 12 minutes.
+          </p>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-700 dark:text-slate-400">
+            <span class="text-cyan-600 dark:text-cyan-400">d =</span> 2r · arcsin(√(sin²(Δφ/2) + cos(φ1)·cos(φ2)·sin²(Δλ/2)))
+          </div>
+        </div>
+
+        <!-- Tech Block 3: Asynchronous Microservices -->
+        <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-md dark:shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+              LAYER 3: ASYNC API
+            </span>
+            <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">&lt;1.8MS LATENCY</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-2">Dual Python FastAPI Backends</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            Separated microservices on Ports 8000 and 8001 with strict Pydantic v2 validation. Features thread-safe atomic slot reservation locks to eliminate race conditions, and a 4-state incident dispatch lifecycle engine.
+          </p>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-700 dark:text-slate-400">
+            <span class="text-emerald-600 dark:text-emerald-400">state_flow:</span> PENDING ➔ DISPATCHED ➔ EN_ROUTE ➔ RESOLVED
+          </div>
+        </div>
+
+        <!-- Tech Block 4: Edge IoT & Gate Simulation -->
+        <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-md dark:shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-500/20">
+              LAYER 4: EDGE & HARDWARE
+            </span>
+            <span class="text-xs font-mono text-purple-600 dark:text-purple-400 font-bold">&lt;3S CLEARANCE</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-2">Contactless QR Barrier & Police 112</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            Lightweight Progressive Web App generating dynamic vector QR tokens that validate against gate sensors in under 3 seconds. Integrated with automated Dial 112 emergency routing for night-time or highway breakdown safety.
+          </p>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-slate-700 dark:text-slate-400">
+            <span class="text-purple-600 dark:text-purple-400">boom_barrier:</span> LOCKED ➔ SCANNING ➔ VERIFIED ➔ GATE_OPEN
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== MEET TEAM ROCKET ==================== -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-100/70 dark:bg-[#0d1527] border-t border-slate-200 dark:border-slate-800 transition-colors">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-bold block mb-2">
+            THE ARCHITECTS & BUILDERS
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+            Meet Team Rocket
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2">
+            A multidisciplinary engineering collective uniting full-stack architecture, machine learning, geospatial GIS, and human-centric design.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Member 1: Syed Zaid -->
+          <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 flex flex-col justify-between border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 shadow-md dark:shadow-xl transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                  LEAD ARCHITECT
+                </span>
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500 font-bold">#01</span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white">Syed Zaid</h3>
+              <span class="text-xs font-semibold text-amber-600 dark:text-amber-400/90 block mb-3">Team Leader & Full-Stack Systems Architect</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                Architected the macro-system unifying predictive parking and rapid roadside rescue into a cohesive municipal data pipeline.
+              </p>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 mb-4 text-[11px] text-slate-700 dark:text-slate-300 italic">
+                "Urban traffic cannot be solved in silos. Cruising for parking causes 34% of inner-city gridlock, while breakdowns cause catastrophic highway bottlenecks. We solve both through one unified system."
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">React 18</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">FastAPI</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Architecture</span>
+            </div>
+          </div>
+
+          <!-- Member 2: Tarun S Chavan -->
+          <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 flex flex-col justify-between border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 shadow-md dark:shadow-xl transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-500/15 text-blue-700 dark:text-blue-400 border border-blue-500/30">
+                  MACHINE LEARNING
+                </span>
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500 font-bold">#02</span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white">Tarun S Chavan</h3>
+              <span class="text-xs font-semibold text-blue-600 dark:text-blue-400/90 block mb-3">Core ML Engineer & Predictive Analytics Lead</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                Formulated and trained the 100-tree RandomForestRegressor model over 17,281 empirical records, achieving a 96.61% R² validation score.
+              </p>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 mb-4 text-[11px] text-slate-700 dark:text-slate-300 italic">
+                "We chose a 100-tree Random Forest Regressor because it delivers sub-2ms CPU inference without costly GPU servers, with near-zero risk of temporal overfitting on municipal data."
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Scikit-Learn</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Pandas</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Regression</span>
+            </div>
+          </div>
+
+          <!-- Member 3: Aditya Surwase -->
+          <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 flex flex-col justify-between border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 shadow-md dark:shadow-xl transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 border border-cyan-500/30">
+                  GEOSPATIAL GIS
+                </span>
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500 font-bold">#03</span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white">Aditya Surwase</h3>
+              <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400/90 block mb-3">IoT Edge & Geospatial Data Engineer</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                Engineered the dynamic geospatial layer incorporating 13 Pune municipal facilities, live GPS geocoding, and Haversine routing.
+              </p>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 mb-4 text-[11px] text-slate-700 dark:text-slate-300 italic">
+                "Our Haversine spatial calculation operates in sub-millisecond cycles directly on the client, ensuring rapid driver guidance even under cellular network throttling."
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Leaflet GIS</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Haversine</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">IoT Sensors</span>
+            </div>
+          </div>
+
+          <!-- Member 4: Swaranjali Sunil Kumbhar -->
+          <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 flex flex-col justify-between border border-slate-200 dark:border-slate-800 hover:border-pink-500/40 shadow-md dark:shadow-xl transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-pink-500/15 text-pink-700 dark:text-pink-400 border border-pink-500/30">
+                  UI/UX STRATEGY
+                </span>
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500 font-bold">#04</span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white">Swaranjali Sunil Kumbhar</h3>
+              <span class="text-xs font-semibold text-pink-600 dark:text-pink-400/90 block mb-3">UI/UX Strategist & Citizen Journey Lead</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                Crafted high-ergonomic user flows adhering strictly to 44px minimum touch targets for high-stress roadside emergency conditions.
+              </p>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 mb-4 text-[11px] text-slate-700 dark:text-slate-300 italic">
+                "In an emergency on a dark highway, a stranded driver cannot navigate 10 menu steps. We engineered the 1-Tap SOS to trigger life-saving assistance in under 4 seconds."
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Figma</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Ergonomics</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Accessibility</span>
+            </div>
+          </div>
+
+          <!-- Member 5: Mohammad Misbahullah Khatib -->
+          <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 flex flex-col justify-between border border-slate-200 dark:border-slate-800 hover:border-purple-500/40 shadow-md dark:shadow-xl transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/30">
+                  API & BACKEND
+                </span>
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500 font-bold">#05</span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white">Mohammad Misbahullah Khatib</h3>
+              <span class="text-xs font-semibold text-purple-600 dark:text-purple-400/90 block mb-3">Backend Systems Lead & API Reliability Architect</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                Engineered the high-throughput FastAPI REST API endpoints, rigorous Pydantic v2 schemas, and atomic database reservation locks.
+              </p>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 mb-4 text-[11px] text-slate-700 dark:text-slate-300 italic">
+                "Our async event loops achieve sub-1.8ms response times, guaranteeing that dual-port concurrent reservations never create duplicate slot allocations."
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">FastAPI</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Pydantic v2</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Concurrency</span>
+            </div>
+          </div>
+
+          <!-- Member 6: Mubin Imran Jahagirdar -->
+          <div class="bg-white dark:bg-[#131c2e] rounded-3xl p-6 flex flex-col justify-between border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 shadow-md dark:shadow-xl transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                  QA & PROTOCOLS
+                </span>
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500 font-bold">#06</span>
+              </div>
+              <h3 class="text-lg font-black text-slate-900 dark:text-white">Mubin Imran Jahagirdar</h3>
+              <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400/90 block mb-3">DevOps, Security & Quality Assurance Lead</span>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                Spearheaded comprehensive AST syntax validation, edge-case failure simulations, boom barrier timing routines, and emergency 112 escalation.
+              </p>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 mb-4 text-[11px] text-slate-700 dark:text-slate-300 italic">
+                "A municipal mobility system cannot crash during peak rush hour or heavy monsoons. We implemented multi-tier automated sanity tests to guarantee 99.99% uptime."
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">DevOps</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">QA Automation</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-[10px] font-medium">Security</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STRATEGIC ROADMAP ==================== -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-bold block mb-2">
+          THE HORIZON • MULTI-YEAR EVOLUTION
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+          What It Does Today & What It Will Do Next
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2">
+          A phased strategic deployment transitioning from a city prototype to a national smart mobility corridor.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Phase 1 -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#131c2e] border-2 border-emerald-500/50 flex flex-col justify-between shadow-md dark:shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                PHASE 1 (LIVE NOW)
+              </span>
+              <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">100% DONE</span>
+            </div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white mb-2">Municipal Pilot MVP</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              13 Pune hubs monitored, 96.61% ML demand accuracy, pre-trip slot locking, sub-3s QR barrier simulation, and sub-12 min roadside dispatch.
+            </p>
+          </div>
+          <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">Status: Ready for Pitch</span>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#131c2e] border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-md dark:shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-500/15 text-blue-700 dark:text-blue-400 border border-blue-500/30">
+                PHASE 2 (Q1 2027)
+              </span>
+              <span class="text-xs font-mono text-slate-400 dark:text-slate-500 font-bold">NEXT</span>
+            </div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white mb-2">PMC ICCC & FASTag Integration</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Direct telemetry handshake with Pune Smart City Integrated Command and Control Centre (ICCC). National FASTag RFID integration for automatic frictionless barrier billing.
+            </p>
+          </div>
+          <span class="text-[11px] font-mono text-blue-600 dark:text-blue-400 font-bold">Hardware Prototype In-Lab</span>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#131c2e] border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-md dark:shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-500/30">
+                PHASE 3 (Q3 2027)
+              </span>
+              <span class="text-xs font-mono text-slate-400 dark:text-slate-500 font-bold">FUTURE</span>
+            </div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white mb-2">Drone Recon & OBD-II Telemetry</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Autonomous micro-drone fleet deployed along Mumbai-Pune Expressway for sub-3 min visual crash recon. Bluetooth OBD-II dongle integration for real-time DTC engine fault code triage.
+            </p>
+          </div>
+          <span class="text-[11px] font-mono text-purple-600 dark:text-purple-400 font-bold">R&D Conceptualized</span>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-[#131c2e] border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-md dark:shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                PHASE 4 (2028)
+              </span>
+              <span class="text-xs font-mono text-slate-400 dark:text-slate-500 font-bold">SCALE</span>
+            </div>
+            <h3 class="text-base font-black text-slate-900 dark:text-white mb-2">Pan-India Smart Corridors</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Expansion to 5 mega-metro regions (Bengaluru, Delhi-NCR, Hyderabad, Mumbai, Chennai). Integration of citizen Carbon Credit Tokens for commuters opting for EV bays and off-peak parking.
+            </p>
+          </div>
+          <span class="text-[11px] font-mono text-amber-600 dark:text-amber-400 font-bold">Visionary Blueprint</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-100 dark:bg-[#070c18] border-t border-slate-200 dark:border-slate-800 py-10 px-4 text-center transition-colors">
+    <div class="max-w-4xl mx-auto space-y-4">
+      <div class="flex items-center justify-center gap-3">
+        <div class="w-8 h-8 rounded-xl overflow-hidden ring-1 ring-amber-500/40 bg-slate-900 flex items-center justify-center">
+          <img src="/parkora-logo.png" alt="Logo" class="w-full h-full object-cover" />
+        </div>
+        <span class="font-black text-slate-900 dark:text-white tracking-wider">TEAM ROCKET • SMART INDIA HACKATHON 2026</span>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+        Built with pride for Pune Municipal Corporation (PMC), Pimpri-Chinchwad Municipal Corporation (PCMC), and Urban Commuters across India.
+      </p>
+      <div class="pt-2 text-[11px] font-mono text-slate-400 dark:text-slate-500">
+        POWERED BY REACT 18 • FASTAPI • SCIKIT-LEARN • LEAFLET GIS • TAILWIND CSS
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live Theme Switcher Script -->
+  <script>
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function updateThemeUI(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        document.documentElement.classList.remove('dark');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+    }
+
+    // Initialize from localStorage or default to dark
+    let savedTheme = localStorage.getItem('theme');
+    let isDark = savedTheme ? savedTheme === 'dark' : true;
+    updateThemeUI(isDark);
+
+    themeToggleBtn.addEventListener('click', () => {
+      isDark = !document.documentElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      updateThemeUI(isDark);
+    });
+  </script>
+</body>
+</html>

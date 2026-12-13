@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ParkWise - Park Smarter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#ffb77c",
+                    "surface-container": "#eeeeee",
+                    "on-tertiary-fixed": "#001e2e",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#004c6d",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#dadada",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#904d00",
+                    "tertiary": "#004c6d",
+                    "surface-container-low": "#f3f3f3",
+                    "inverse-primary": "#ffb77c",
+                    "tertiary-fixed-dim": "#88cefe",
+                    "surface-bright": "#f9f9f9",
+                    "secondary": "#5f5e5e",
+                    "on-primary-fixed": "#2f1500",
+                    "surface-variant": "#e2e2e2",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e8e8e8",
+                    "inverse-surface": "#2f3131",
+                    "outline-variant": "#d9c2b3",
+                    "on-background": "#1a1c1c",
+                    "inverse-on-surface": "#f1f1f1",
+                    "outline": "#867466",
+                    "secondary-fixed-dim": "#c8c6c6",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-secondary-fixed": "#1c1b1c",
+                    "background": "#f9f9f9",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#6e3900",
+                    "on-secondary-fixed-variant": "#474647",
+                    "on-tertiary-container": "#b2deff",
+                    "surface-container-highest": "#e2e2e2",
+                    "error-red": "#ba1a1a",
+                    "surface": "#f9f9f9",
+                    "outline-warm": "#897362",
+                    "tertiary-container": "#00658f",
+                    "primary-container": "#904d00",
+                    "primary": "#6e3900",
+                    "on-primary-container": "#ffcfab",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#ffdcc3",
+                    "on-surface": "#1a1c1c",
+                    "secondary-container": "#e2dfdf",
+                    "on-secondary-container": "#636262",
+                    "safety-orange": "#ff8c00",
+                    "success-blue": "#00b5fc",
+                    "on-surface-variant": "#534438",
+                    "tertiary-fixed": "#c7e7ff",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "lg": "24px",
+                    "xxl": "48px",
+                    "base": "4px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#121212] text-on-surface dark:text-inverse-on-surface antialiased font-body-md h-screen overflow-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full h-16 bg-[#121212]/80 backdrop-blur-md flex items-center justify-between px-margin-mobile md:px-margin-desktop z-50 border-b border-outline-variant/20 shadow-soft">
+<button aria-label="Menu" class="text-inverse-primary hover:bg-surface-variant/20 transition-colors rounded-full p-2 active:scale-95 duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-inverse-primary">ParkWise</h1>
+<div class="hidden md:flex gap-lg">
+<a class="font-label-md text-label-md text-inverse-primary" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant" href="#">Search</a>
+<a class="font-label-md text-label-md text-on-surface-variant" href="#">Bookings</a>
+<a class="font-label-md text-label-md text-on-surface-variant" href="#">Profile</a>
+</div>
+<button aria-label="Notifications" class="text-inverse-primary hover:bg-surface-variant/20 transition-colors rounded-full p-2 active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="h-full w-full relative">
+<!-- Hero Background Image -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-alt="A moody, cinematic aerial shot of a modern city intersection at night. The streets are slick with rain, reflecting neon lights and car headlights. The architecture is sharp and futuristic, emphasizing deep blacks, sleek glass, and structural efficiency. The lighting is low-key, establishing a dark-mode urban aesthetic, with warm amber streetlights creating dramatic contrast against the cool blue-black shadows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5i1ilMF9KDIJ4xUoueYa9s1cg-SLqAga5aY_A8CHkkabvNAGVcIfLE0U9DaQRZRgDI8sFT8aSCgWcyi3NbAJrEv85T2abvmYpvEx15IArQyat-p9st0xa_ApA-8OgAkeaCNQ8q2u6Af2TtJzmUU5zgfKOjurgJYd3EDJcsg3k_-C-uWDsvbemQ2E6-bJoq8hHjsvcy82d3D3l8_BUkVggfgfzLN2MMX6jOBpxofIa1U6UpW6xFqeTPA')">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#121212]/50 to-[#121212]"></div>
+</div>
+<!-- Foreground Content -->
+<div class="relative z-10 h-full flex flex-col justify-end items-center pb-32 px-margin-mobile md:px-margin-desktop">
+<h2 class="font-display-lg text-display-lg text-on-primary mb-xl text-center drop-shadow-lg">Park Smarter</h2>
+<!-- Search Location Pill -->
+<button class="flex items-center gap-sm bg-[#1e1e1e]/90 backdrop-blur-md px-6 py-4 rounded-full border border-outline-variant/30 shadow-lg hover:border-inverse-primary transition-colors duration-300 w-full max-w-md active:scale-95 group">
+<span class="material-symbols-outlined text-inverse-primary">location_on</span>
+<span class="font-body-lg text-body-lg text-inverse-on-surface flex-grow text-left">Where are you going?</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-inverse-primary transition-colors">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe bg-[#1e1e1e]/90 backdrop-blur-lg h-[80px] rounded-t-xl shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
+<a class="flex flex-col items-center justify-center gap-xs bg-primary-container text-on-primary-container rounded-full px-5 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:bg-surface-variant/10 rounded-full px-5 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:bg-surface-variant/10 rounded-full px-5 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:bg-surface-variant/10 rounded-full px-5 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>
