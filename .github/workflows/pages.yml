@@ -1,0 +1,59 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prepare site root
+        run: |
+          mkdir -p site/AI-Based-Parking-Demand-Prediction
+          mkdir -p site/Vehicle-Breakdown-Assistance-Platform
+          cp github-pages/index.html site/index.html
+      - name: Build ParkOra
+        working-directory: AI-Based-Parking-Demand-Prediction
+        run: |
+          npm ci
+          npm run build -- --base=/ParkOra-RescOra-/AI-Based-Parking-Demand-Prediction/ --outDir "$GITHUB_WORKSPACE/site/AI-Based-Parking-Demand-Prediction"
+      - name: Build RescOra
+        working-directory: Vehicle-Breakdown-Assistance-Platform
+        run: |
+          npm ci
+          npm run build -- --base=/ParkOra-RescOra-/Vehicle-Breakdown-Assistance-Platform/ --outDir "$GITHUB_WORKSPACE/site/Vehicle-Breakdown-Assistance-Platform"
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

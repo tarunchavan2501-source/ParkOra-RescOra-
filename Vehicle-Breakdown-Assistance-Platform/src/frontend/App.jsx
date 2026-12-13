@@ -176,7 +176,7 @@ export default function App() {
       <footer className="border-t border-charcoal-200/60 dark:border-charcoal-800/80 bg-white dark:bg-charcoal-900 py-6 text-xs text-slate-500 dark:text-slate-400">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <img src="/rescora-logo.png" alt="RESCORA" className="w-6 h-6 rounded-full object-cover shadow-xs" />
+            <img src={import.meta.env.BASE_URL + 'rescora-logo.png'} alt="RESCORA" className="w-6 h-6 rounded-full object-cover shadow-xs" />
             <span className="font-extrabold text-charcoal-800 dark:text-slate-200">RESCORA</span>
             <span>• Rapid Roadside Assistance across Pune & PCMC Metropolitan Area</span>
           </div>

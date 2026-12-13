@@ -42,7 +42,7 @@ export default function Home({ onNavigate, parkingLots = [], onOpenJudgeTour, on
   const totalSlots = parkingLots.reduce((acc, l) => acc + l.total_slots, 0) || 1560;
   const availableSlots = parkingLots.reduce((acc, l) => acc + l.available_slots, 0) || 547;
 
-  const BREAKDOWN_BASE_URL = (import.meta.env.VITE_BREAKDOWN_URL || 'https://resuora.vercel.app').replace(/\/$/, '');
+  const BREAKDOWN_BASE_URL = (import.meta.env.VITE_BREAKDOWN_URL || `${import.meta.env.BASE_URL}../Vehicle-Breakdown-Assistance-Platform/`).replace(/\/$/, '');
 
   // Interactive Live Demo Simulation inside Homepage
   const [parkingScenario, setParkingScenario] = useState('normal'); // 'normal' | 'rain' | 'event'
@@ -233,7 +233,7 @@ export default function Home({ onNavigate, parkingLots = [], onOpenJudgeTour, on
               <div className="relative group cursor-pointer">
                 <div className="absolute -inset-1.5 bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 rounded-full blur-lg opacity-75 group-hover:opacity-100 transition duration-500 animate-pulse pointer-events-none" />
                 <img
-                  src="/parkora-logo.png"
+                  src={import.meta.env.BASE_URL + 'parkora-logo.png'}
                   alt="Parkora Official Seal"
                   className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full object-cover shadow-2xl border-2 border-white/30 group-hover:scale-105 transition-transform duration-300"
                 />

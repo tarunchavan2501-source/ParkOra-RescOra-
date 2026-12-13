@@ -98,7 +98,7 @@ export default function PlatformSwitcher({ currentPlatform = 'parking' }) {
     }, 25);
   };
 
-  const BREAKDOWN_BASE_URL = (import.meta.env.VITE_BREAKDOWN_URL || 'https://resuora.vercel.app').replace(/\/$/, '');
+  const BREAKDOWN_BASE_URL = (import.meta.env.VITE_BREAKDOWN_URL || `${import.meta.env.BASE_URL}../Vehicle-Breakdown-Assistance-Platform/`).replace(/\/$/, '');
 
   return (
     <>
@@ -110,7 +110,7 @@ export default function PlatformSwitcher({ currentPlatform = 'parking' }) {
           title="Active Platform: Smart Parking AI"
         >
           <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
-            <img src="/parkora-logo.png" alt="Parkora" className="w-full h-full object-cover" />
+            <img src={import.meta.env.BASE_URL + 'parkora-logo.png'} alt="Parkora" className="w-full h-full object-cover" />
           </div>
           <span className="hidden sm:inline">Parkora AI</span>
           <span className="sm:hidden">Parkora</span>
@@ -125,7 +125,7 @@ export default function PlatformSwitcher({ currentPlatform = 'parking' }) {
           title="Click to warp to RESCORA Roadside Breakdown Assistance Platform"
         >
           <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
-            <img src="/rescora-logo.png" alt="Rescora" className="w-full h-full object-cover" />
+            <img src={import.meta.env.BASE_URL + 'rescora-logo.png'} alt="Rescora" className="w-full h-full object-cover" />
           </div>
           <span className="hidden sm:inline">RESCORA</span>
           <span className="sm:hidden">Rescue</span>

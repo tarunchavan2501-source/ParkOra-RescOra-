@@ -12,7 +12,7 @@ export default function Navbar({ activeTab, setActiveTab, darkMode, setDarkMode,
           <div className="flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none shrink-0 group" onClick={() => setActiveTab('overview')}>
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-md ring-1 ring-charcoal-700/50 dark:ring-white/20 bg-black flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
               <img
-                src="/rescora-logo.png"
+                src={import.meta.env.BASE_URL + 'rescora-logo.png'}
                 alt="RESCORA Logo"
                 className="w-full h-full object-cover"
               />

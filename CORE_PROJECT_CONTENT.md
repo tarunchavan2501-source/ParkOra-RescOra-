@@ -1,13 +1,13 @@
 # 🚀 SIH 2026: PARKORA & RESCORA — CORE PROJECT CONTENT
 
-> **Project Name:** **ParkNRescue** (Unified Smart Mobility & Highway Emergency Ecosystem)  
-> **Team Name:** **Team Rocket** (Team ID: 14)  
-> **Problem Statement ID:** 66 & 68 (Transportation & Mobility • Software Category)  
-> **Target Municipalities:** Pune Municipal Corporation (PMC), Pimpri-Chinchwad Municipal Corporation (PCMC), PMRDA, & Maharashtra Highway Police (Dial 112)  
-> **Live Prototype URLs:**  
-> - **Parkora AI:** [https://aiparking-ten.vercel.app](https://aiparking-ten.vercel.app)  
-> - **Rescora Rescue:** [https://resuora.vercel.app](https://resuora.vercel.app)  
-> - **Judge Keynote Portal:** [https://aiparking-ten.vercel.app/judge.html](https://aiparking-ten.vercel.app/judge.html)  
+> **Project Name:** **ParkNRescue** (Unified Smart Mobility & Highway Emergency Ecosystem)
+> **Team Name:** **Team Rocket** (Team ID: 14)
+> **Problem Statement ID:** 66 & 68 (Transportation & Mobility • Software Category)
+> **Target Municipalities:** Pune Municipal Corporation (PMC), Pimpri-Chinchwad Municipal Corporation (PCMC), PMRDA, & Maharashtra Highway Police (Dial 112)
+> **Live Prototype URLs:**
+> - **Parkora AI:** [https://tarunchavan2501-source.github.io/ParkOra-RescOra-/AI-Based-Parking-Demand-Prediction/](https://tarunchavan2501-source.github.io/ParkOra-RescOra-/AI-Based-Parking-Demand-Prediction/)
+> - **Rescora Rescue:** [https://tarunchavan2501-source.github.io/ParkOra-RescOra-/Vehicle-Breakdown-Assistance-Platform/](https://tarunchavan2501-source.github.io/ParkOra-RescOra-/Vehicle-Breakdown-Assistance-Platform/)
+> - **Judge Keynote Portal:** [https://tarunchavan2501-source.github.io/ParkOra-RescOra-/AI-Based-Parking-Demand-Prediction/judge.html](https://tarunchavan2501-source.github.io/ParkOra-RescOra-/AI-Based-Parking-Demand-Prediction/judge.html)
 
 ---
 

@@ -83,7 +83,7 @@ export default function Navbar({
         >
           <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-md ring-1 ring-slate-700/50 dark:ring-white/20 bg-slate-950 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
             <img
-              src="/parkora-logo.png"
+              src={import.meta.env.BASE_URL + 'parkora-logo.png'}
               alt="Parkora Logo"
               className="w-full h-full object-cover"
             />

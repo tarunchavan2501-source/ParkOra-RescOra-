@@ -76,7 +76,7 @@ function AppContent() {
       const path = window.location.pathname;
       const params = new URLSearchParams(window.location.search);
       if (path === '/judge' || params.get('page') === 'judge' || params.get('view') === 'judge' || params.get('tab') === 'keynote') {
-        window.location.href = '/judge.html';
+        window.location.href = `${import.meta.env.BASE_URL}judge.html`;
       }
     } catch {
       // Ignored
@@ -409,7 +409,7 @@ function AppContent() {
       <footer className="border-t border-slate-200/80 dark:border-dark-border py-6 bg-white dark:bg-dark-card text-center text-xs text-slate-500 dark:text-slate-400 mb-14 sm:mb-0">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <img src="/parkora-logo.png" alt="Parkora Logo" className="w-6 h-6 rounded-full object-cover shadow-xs" />
+            <img src={import.meta.env.BASE_URL + 'parkora-logo.png'} alt="Parkora Logo" className="w-6 h-6 rounded-full object-cover shadow-xs" />
             <span className="font-bold text-slate-800 dark:text-slate-200">PARKORA Pune</span>
             <span>—</span>
             <span>{t('app_footer.title', 'Smart India Hackathon (SIH) Smart Parking & AI Demand Prediction Platform')}</span>

@@ -89,7 +89,7 @@ export default function PlatformSwitcher({ currentPlatform = 'breakdown' }) {
   const [flashScreen, setFlashScreen] = useState(false);
   const animIntervalRef = useRef(null);
 
-  const PARKING_BASE_URL = (import.meta.env.VITE_PARKING_URL || 'https://aiparking-ten.vercel.app').replace(/\/$/, '');
+  const PARKING_BASE_URL = (import.meta.env.VITE_PARKING_URL || `${import.meta.env.BASE_URL}../AI-Based-Parking-Demand-Prediction/`).replace(/\/$/, '');
 
   // Handle Switch Trigger with the unique AI Neural LiDAR Experience
   const handleSwitchToParking = () => {
@@ -130,7 +130,7 @@ export default function PlatformSwitcher({ currentPlatform = 'breakdown' }) {
           title="Click to engage Parkora AI Demand Prediction Platform"
         >
           <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
-            <img src="/parkora-logo.png" alt="Parkora" className="w-full h-full object-cover" />
+            <img src={import.meta.env.BASE_URL + 'parkora-logo.png'} alt="Parkora" className="w-full h-full object-cover" />
           </div>
           <span className="hidden sm:inline">Parkora AI</span>
           <span className="sm:hidden">Parkora</span>
@@ -143,7 +143,7 @@ export default function PlatformSwitcher({ currentPlatform = 'breakdown' }) {
           title="Active Platform: RESCORA Rescue"
         >
           <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
-            <img src="/rescora-logo.png" alt="Rescora" className="w-full h-full object-cover" />
+            <img src={import.meta.env.BASE_URL + 'rescora-logo.png'} alt="Rescora" className="w-full h-full object-cover" />
           </div>
           <span className="hidden sm:inline">RESCORA</span>
           <span className="sm:hidden">Rescue</span>

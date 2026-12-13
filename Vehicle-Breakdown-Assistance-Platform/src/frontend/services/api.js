@@ -185,7 +185,7 @@ export async function triggerSOS(payload) {
       message: '🚨 SOS Alert active! Emergency broadcast sent with your live GPS location.',
       dispatched_police_station: 'Pune City Police Control Room (Dial 112)',
       emergency_contact_alerted: `Simulated SMS with GPS pin sent to ${payload.emergency_contact}`,
-      live_tracking_url: 'https://resuora.vercel.app',
+      live_tracking_url: `${import.meta.env.BASE_URL}`,
       timestamp: new Date().toISOString(),
     };
   }

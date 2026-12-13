@@ -32,7 +32,7 @@ import {
 } from 'lucide-react';
 
 export default function EcosystemOverview({ onGoToReport, onGoToDiagnose }) {
-  const PARKING_BASE_URL = (import.meta.env.VITE_PARKING_URL || 'https://aiparking-ten.vercel.app').replace(/\/$/, '');
+  const PARKING_BASE_URL = (import.meta.env.VITE_PARKING_URL || `${import.meta.env.BASE_URL}../AI-Based-Parking-Demand-Prediction/`).replace(/\/$/, '');
 
   // Interactive Live Breakdown Simulation State
   const [selectedIncident, setSelectedIncident] = useState('katraj');
@@ -191,7 +191,7 @@ export default function EcosystemOverview({ onGoToReport, onGoToDiagnose }) {
               <div className="relative group cursor-pointer">
                 <div className="absolute -inset-1.5 bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 rounded-full blur-lg opacity-75 group-hover:opacity-100 transition duration-500 animate-pulse pointer-events-none" />
                 <img
-                  src="/rescora-logo.png"
+                  src={import.meta.env.BASE_URL + 'rescora-logo.png'}
                   alt="RESCORA Official Seal"
                   className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full object-cover shadow-2xl border-2 border-white/30 group-hover:scale-105 transition-transform duration-300"
                 />

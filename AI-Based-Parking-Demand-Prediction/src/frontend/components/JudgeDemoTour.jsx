@@ -442,7 +442,7 @@ export default function JudgeDemoTour({ isOpen, onClose, onNavigateTab }) {
               {/* Quick Action Links on Finish */}
               <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-1">
                 <a
-                  href="/judge.html"
+                  href={import.meta.env.BASE_URL + 'judge.html'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/30 transition-all"

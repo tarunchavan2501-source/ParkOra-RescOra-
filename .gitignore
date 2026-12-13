@@ -53,3 +53,6 @@ Thumbs.db
 .gemini/
 _backup_pre_upgrade/
 restore_previous_version.ps1
+
+# Local deployment output
+site/

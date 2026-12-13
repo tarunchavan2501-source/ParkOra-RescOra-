@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>ParkOra & RescOra</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #0b1120; color: #eef2ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem; background: radial-gradient(ellipse at top, #172554 0, #0b1120 58%); }
+    main { width: min(960px, 100%); }
+    .eyebrow { color: #93c5fd; text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; font-weight: 700; }
+    h1 { margin: .6rem 0; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -.05em; }
+    .intro { color: #aab6ce; max-width: 620px; line-height: 1.7; margin-bottom: 2.5rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .card { border: 1px solid #263550; background: #111a2d; border-radius: 20px; padding: 1.5rem; text-decoration: none; color: inherit; transition: transform .18s, border-color .18s; }
+    .card:hover { transform: translateY(-4px); border-color: #60a5fa; }
+    .card h2 { margin: 0 0 .6rem; }
+    .card p { color: #aab6ce; line-height: 1.6; min-height: 3.2em; }
+    .open { color: #93c5fd; font-weight: 700; }
+    footer { color: #71809a; font-size: .82rem; line-height: 1.6; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Pune mobility projects</div>
+    <h1>ParkOra <span style="color:#64748b">&</span> RescOra</h1>
+    <p class="intro">Choose a demo to explore smart parking demand prediction and roadside breakdown assistance.</p>
+    <div class="cards">
+      <a class="card" href="./AI-Based-Parking-Demand-Prediction/">
+        <h2>ParkOra</h2>
+        <p>AI-assisted parking discovery, demand forecasts, and slot reservations.</p>
+        <span class="open">Open parking demo →</span>
+      </a>
+      <a class="card" href="./Vehicle-Breakdown-Assistance-Platform/">
+        <h2>RescOra</h2>
+        <p>Roadside breakdown reporting, triage, and emergency assistance demo.</p>
+        <span class="open">Open roadside demo →</span>
+      </a>
+    </div>
+    <footer>Demo mode uses sample data. GitHub Pages hosts the front ends only; live API and backend services are not connected.</footer>
+  </main>
+</body>
+</html>
